@@ -6,16 +6,19 @@
 
 **Консоль ведущего и экран проектора для интеллектуальной игры — в одном HTML-файле.**
 
-Работает офлайн, запускается с локального диска (`file://`), не требует установки, сервера и интернета.
+Работает офлайн, запускается с локального диска (`file://`), не требует установки, сервера и интернета. А если нужен онлайн — просто открывайте сайт: **[k-eer.github.io/quiz-pult](https://k-eer.github.io/quiz-pult/)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![One file](https://img.shields.io/badge/one%20HTML%20file-1.8%20MB-blue.svg)](download/quiz.html)
 [![Offline](https://img.shields.io/badge/offline-no%20server%20%7C%20no%20internet-success.svg)](#зачем-это-нужно)
+[![Online](https://img.shields.io/badge/online-GitHub%20Pages-ff8f1f.svg)](https://k-eer.github.io/quiz-pult/)
 [![Languages](https://img.shields.io/badge/ru-en-informational.svg)](#english)
 
 <img src="docs/hero.png" width="830" alt="Пульт ведущего и экран проектора работают в паре"/>
 
-**Скачать и играть:**
+**Открыть онлайн: [k-eer.github.io/quiz-pult](https://k-eer.github.io/quiz-pult/)** — тот же пульт прямо в браузере, ничего скачивать не нужно.
+
+**Или скачать и играть офлайн:**
 
 [**quiz.html** — русская версия](download/quiz.html) · [**quiz-en.html** — английская](download/quiz-en.html)
 
@@ -65,13 +68,19 @@
 
 ## Быстрый старт
 
+### Вариант 1 — онлайн
+
+Откройте **[k-eer.github.io/quiz-pult](https://k-eer.github.io/quiz-pult/)** и нажмите «Запустить пульт». Данные по-прежнему живут только в вашем браузере — сервер только раздаёт сам файл.
+
+### Вариант 2 — офлайн
+
 1. Скачайте [`download/quiz.html`](download/quiz.html) (русская версия) или [`download/quiz-en.html`](download/quiz-en.html) (английская) — на GitHub это кнопка **Download raw file** справа вверху.
 2. Откройте файл в браузере — это **пульт ведущего**. Ничего устанавливать не нужно.
 3. Нажмите **«Открыть окно проектора»** — появится второе окно. Перетащите его на экран проектора (Windows: <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd>) и разверните на весь экран (<kbd>F11</kbd>).
 4. Загрузите презентацию (PDF/PPTX/картинки) — или нажмите **«Демо»**, чтобы получить демо-слайды и попробовать всё сразу.
 5. Ведите игру: <kbd>Space</kbd> — таймер, <kbd>→</kbd> — следующий слайд или шаг анимации.
 
-> Обе версии можно держать в одном браузере — их состояния не смешиваются (разные ключи хранения и каналы синхронизации).
+> Обе версии можно держать в одном браузере — их состояния не смешиваются (разные ключи хранения и каналы синхронизации). Онлайн и офлайн-файл — одна и та же программа.
 
 ## Горячие клавиши
 
@@ -176,14 +185,17 @@ quiz-pult/
 
 **A host console and a projector screen for a quiz game — in a single HTML file.**
 
-Runs offline straight from a local disk (`file://`) — no installation, no server, no internet.
+Runs offline straight from a local disk (`file://`) — no installation, no server, no internet. Need it online? Just open **[k-eer.github.io/quiz-pult](https://k-eer.github.io/quiz-pult/)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![One file](https://img.shields.io/badge/one%20HTML%20file-1.8%20MB-blue.svg)](download/quiz-en.html)
 [![Offline](https://img.shields.io/badge/offline-no%20server%20%7C%20no%20internet-success.svg)](#quick-start)
+[![Online](https://img.shields.io/badge/online-GitHub%20Pages-ff8f1f.svg)](https://k-eer.github.io/quiz-pult/)
 [![Languages](https://img.shields.io/badge/ru-en-informational.svg)](#квиз-пульт)
 
 <img src="docs/hero.png" width="830" alt="Host console and projector screen working in pair"/>
+
+**Open online:** [**k-eer.github.io/quiz-pult**](https://k-eer.github.io/quiz-pult/) — the same console right in your browser.
 
 **Download:** [**quiz-en.html** — English](download/quiz-en.html) · [**quiz.html** — Russian](download/quiz.html)
 
@@ -207,6 +219,12 @@ Windows sync over `BroadcastChannel` + `postMessage`; state is mirrored to `loca
 - **Screen**: blackout curtain, projector background (image or video), draggable free layout with reset to the grid.
 
 ## Quick start
+
+### Option 1 — online
+
+Open **[k-eer.github.io/quiz-pult](https://k-eer.github.io/quiz-pult/)** and press "Запустить пульт" (Launch console). Your data still lives only in your browser — the server just serves the file itself.
+
+### Option 2 — offline
 
 1. Download [`download/quiz-en.html`](download/quiz-en.html) (English) or [`download/quiz.html`](download/quiz.html) (Russian).
 2. Open the file in a browser — this is the host console.
