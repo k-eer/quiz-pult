@@ -1,0 +1,1722 @@
+{
+ "js": [
+  [
+   "'<input class=\"s-sec\" type=\"number\" min=\"0\" max=\"5400\" step=\"5\" value=\"\" title=\"Секунды на слайде (0 — без таймера)\" aria-label=\"Секунды на слайде\">'",
+   "'<input class=\"s-sec\" type=\"number\" min=\"0\" max=\"5400\" step=\"5\" value=\"\" title=\"Seconds per slide (0 — no timer)\" aria-label=\"Seconds per slide\">'"
+  ],
+  [
+   "'<input class=\"s-check\" type=\"checkbox\" title=\"Отметить слайд — выбор нескольких (Shift — диапазон)\" aria-label=\"Выбрать слайд\">'",
+   "'<input class=\"s-check\" type=\"checkbox\" title=\"Mark a slide — multi-select (Shift — range)\" aria-label=\"Select slide\">'"
+  ],
+  [
+   "'фон звучит поверх всего — слайдов, отсчёта и зумера; замолкает, пока играет музыка слайда или вопроса'",
+   "'plays over everything — slides, countdown and buzzer; ducks while slide or question music plays'"
+  ],
+  [
+   "'<div class=\"thumb thumb-dom\" title=\"Предпросмотр — клик, не переключая проектор\"></div>'",
+   "'<div class=\"thumb thumb-dom\" title=\"Preview — click without switching the projector\"></div>'"
+  ],
+  [
+   "'<button class=\"s-del\" title=\"Удалить слайд\" aria-label=\"Удалить слайд\">×</button>'",
+   "'<button class=\"s-del\" title=\"Delete slide\" aria-label=\"Delete slide\">×</button>'"
+  ],
+  [
+   "'<table><thead><tr><th class=\"sb-place-h\">#</th><th class=\"sb-corner\">Команда</th>'",
+   "'<table><thead><tr><th class=\"sb-place-h\">#</th><th class=\"sb-corner\">Team</th>'"
+  ],
+  [
+   "'Браузер не поддерживает распаковку PPTX — нужен свежий Chrome, Edge или Firefox'",
+   "'Your browser cannot unpack PPTX — a recent Chrome, Edge or Firefox is required'"
+  ],
+  [
+   "'Размер блока: тяните уголок — ширина и высота (высота — не меньше содержимого)'",
+   "'Resize: drag the corner — width and height (height — at least the content)'"
+  ],
+  [
+   "'<img class=\"thumb\" title=\"Предпросмотр — клик, не переключая проектор\" alt=\"\">'",
+   "'<img class=\"thumb\" title=\"Preview — click without switching the projector\" alt=\"\">'"
+  ],
+  [
+   "'<button class=\"m-del\" title=\"Убрать трек\" aria-label=\"Убрать трек\">×</button>'",
+   "'<button class=\"m-del\" title=\"Remove track\" aria-label=\"Remove track\">×</button>'"
+  ],
+  [
+   "'<tr><td class=\"sb-place\"></td><td class=\"sb-team\">Команды не добавлены</td>'",
+   "'<tr><td class=\"sb-place\"></td><td class=\"sb-team\">No teams added</td>'"
+  ],
+  [
+   "'Свой mp3 ещё не загружен — нажмите «+ mp3»; пока звучит запасной сигнал'",
+   "'Custom mp3 not uploaded yet — press \"+ mp3\"; the built-in signal plays for now'"
+  ],
+  [
+   "'Окно проектора открыто — перетащите его на второй экран и нажмите F11'",
+   "'Projector window opened — drag it to the second screen and press F11'"
+  ],
+  [
+   "' слайд(ов) не сохранились в хранилище (после перезгрузки их не будет)'",
+   "' slide(s) were not stored (they will be gone after a reload)'"
+  ],
+  [
+   "'\" title=\"Убрать команду\" aria-label=\"Убрать команду\">×</button></td>'",
+   "'\" title=\"Remove team\" aria-label=\"Remove team\">×</button></td>'"
+  ],
+  [
+   "'Фон показан на проекторе — слайды можно готовить, экран не меняется'",
+   "'Background shown on the projector — prepare slides freely, the screen stays as is'"
+  ],
+  [
+   "'Браузер заблокировал новое окно. Откройте ссылку проектора вручную'",
+   "'The browser blocked the new window. Open the projector link manually'"
+  ],
+  [
+   "'\" title=\"Музыка на слайде\" aria-label=\"Музыка на слайде\"></select>'",
+   "'\" title=\"Slide music\" aria-label=\"Slide music\"></select>'"
+  ],
+  [
+   "'Тяните блоки за верхнюю полоску, меняйте размеры за нижний уголок'",
+   "'Drag blocks by the top bar, resize by the bottom corner'"
+  ],
+  [
+   "'\" title=\"Убрать раунд\" aria-label=\"Убрать раунд\">×</button></th>'",
+   "'\" title=\"Remove round\" aria-label=\"Remove round\">×</button></th>'"
+  ],
+  [
+   "'Раскладка сброшена — расположение и размеры блоков стандартные'",
+   "'Layout reset — blocks are back to the standard grid and sizes'"
+  ],
+  [
+   "'музыка вопроса · звучит целиком, после — зумер и музыка слайда'",
+   "'question music · plays in full, then buzzer and slide music'"
+  ],
+  [
+   "'Перемещение блоков — только на широком окне (больше 1150 px)'",
+   "'Moving blocks needs a wide window (over 1150 px)'"
+  ],
+  [
+   "'\" title=\"Название команды\" aria-label=\"Название команды\">'",
+   "'\" title=\"Team name\" aria-label=\"Team name\">'"
+  ],
+  [
+   "'музыка вопроса · срок вышел — зумер, затем музыка слайда'",
+   "'question music · time is up — buzzer, then slide music'"
+  ],
+  [
+   "'\" title=\"Название раунда\" aria-label=\"Название раунда\">'",
+   "'\" title=\"Round name\" aria-label=\"Round name\">'"
+  ],
+  [
+   "'ZIP-подпись не найдена — файл повреждён или это не PPTX'",
+   "'ZIP signature not found — the file is corrupt or not a PPTX'"
+  ],
+  [
+   "'Сначала добавьте треки — плейлист или музыку вопросов'",
+   "'Add tracks first — the playlist or question music'"
+  ],
+  [
+   "'На слайде нет времени — старт запускает музыку слайда'",
+   "'No time on this slide — Start plays the slide music'"
+  ],
+  [
+   "'<th class=\"sc-total-h\">Итог</th></tr></thead><tbody>'",
+   "'<th class=\"sc-total-h\">Total</th></tr></thead><tbody>'"
+  ],
+  [
+   "'<th class=\"sb-total-h\">Итог</th></tr></thead><tbody>'",
+   "'<th class=\"sb-total-h\">Total</th></tr></thead><tbody>'"
+  ],
+  [
+   "'Фон скрыт — проектор снова показывает текущий слайд'",
+   "'Background hidden — the projector shows the current slide again'"
+  ],
+  [
+   "'Треков нет — добавьте плейлист или музыку вопросов'",
+   "'No tracks — add a playlist or question music'"
+  ],
+  [
+   "'Свой звук зумера убран — снова встроенный сигнал'",
+   "'Custom buzzer sound removed — the built-in signal is back'"
+  ],
+  [
+   "'Музыка слайдов сброшена — играет общий плейлист'",
+   "'Slide music reset — the shared playlist plays'"
+  ],
+  [
+   "'зумер · после него включается музыка плейлиста'",
+   "'buzzer · playlist music starts after it'"
+  ],
+  [
+   "'музыка вопроса · после срока — до конца трека'",
+   "'question music · after the term — to the end of the track'"
+  ],
+  [
+   "'<thead><tr><th class=\"sc-corner\">Команда</th>'",
+   "'<thead><tr><th class=\"sc-corner\">Team</th>'"
+  ],
+  [
+   "'Назначить музыкой вопроса на текущий слайд'",
+   "'Assign as question music on the current slide'"
+  ],
+  [
+   "'Время музыки сброшено — играет весь слайд'",
+   "'Music duration reset — plays for the whole slide'"
+  ],
+  [
+   "' — прозвучит и на пульте, и на проекторе'",
+   "' — will play on both the console and the projector'"
+  ],
+  [
+   "'Таблица очков включается сама на слайд'",
+   "'The score table shows by itself on slide'"
+  ],
+  [
+   "'<option value=\"\">по плейлисту</option>'",
+   "'<option value=\"\">from playlist</option>'"
+  ],
+  [
+   "'демо-презентация · загрузите свой PDF'",
+   "'demo presentation · load your own PDF'"
+  ],
+  [
+   "'<option value=\"none\">тишина</option>'",
+   "'<option value=\"none\">silence</option>'"
+  ],
+  [
+   "'<option value=\"\">нет треков</option>'",
+   "'<option value=\"\">no tracks</option>'"
+  ],
+  [
+   "'добавьте mp3 — будут играть по кругу'",
+   "'add mp3 files — they will play in a loop'"
+  ],
+  [
+   "'Сколько струн у классической гитары?'",
+   "'How many strings does a classical guitar have?'"
+  ],
+  [
+   "'Сначала загрузите файл фона (+ файл)'",
+   "'Upload the background file first (+ file)'"
+  ],
+  [
+   "'Слайдов нет — загрузите презентацию'",
+   "'No slides — load a presentation'"
+  ],
+  [
+   "'» не удалось разобрать — они пустые'",
+   "'» could not be parsed — they are empty'"
+  ],
+  [
+   "'Файл слишком большой (лимит 150 МБ)'",
+   "'The file is too large (150 MB limit)'"
+  ],
+  [
+   "'» — нажмите «показать на проекторе»'",
+   "'» — press \"show on projector\"'"
+  ],
+  [
+   "'Перетащите блок в любое место окна'",
+   "'Drop the block anywhere in the window'"
+  ],
+  [
+   "'Это не похоже на PPTX-презентацию'",
+   "'This does not look like a PPTX presentation'"
+  ],
+  [
+   "'Авто-показ таблицы очков выключен'",
+   "'Auto-show of the score table is off'"
+  ],
+  [
+   "'Какая гора самая высокая в мире?'",
+   "'Which is the highest mountain in the world?'"
+  ],
+  [
+   "'Встроенный pdf.js не загрузился'",
+   "'Built-in pdf.js failed to load'"
+  ],
+  [
+   "'Не удалось создать демо-слайды'",
+   "'Could not create demo slides'"
+  ],
+  [
+   "'Сначала добавьте фоновые треки'",
+   "'Add background tracks first'"
+  ],
+  [
+   "'<option value=\"\">нет</option>'",
+   "'<option value=\"\">none</option>'"
+  ],
+  [
+   "'без таймера · старт = музыка'",
+   "'no timer · start = music'"
+  ],
+  [
+   "'Не удалось обработать PPTX «'",
+   "'Could not process PPTX \"'"
+  ],
+  [
+   "'Не удалось обработать PDF «'",
+   "'Could not process PDF \"'"
+  ],
+  [
+   "'Музыка вопросов: добавлено '",
+   "'Question music: added '"
+  ],
+  [
+   "'Не удалось сохранить звук: '",
+   "'Could not save the sound: '"
+  ],
+  [
+   "'Столица Австралии — Сидней?'",
+   "'Is Sydney the capital of Australia?'"
+  ],
+  [
+   "'» применён ко всем слайдам'",
+   "'» applied to all slides'"
+  ],
+  [
+   "'Фоновая музыка: добавлено '",
+   "'Background music: added '"
+  ],
+  [
+   "'Не удалось сохранить фон: '",
+   "'Could not save the background: '"
+  ],
+  [
+   "'В презентации нет слайдов'",
+   "'The presentation has no slides'"
+  ],
+  [
+   "'Скопируйте ссылку вручную'",
+   "'Copy the link manually'"
+  ],
+  [
+   "'Сколько цветов у радуги?'",
+   "'How many colors are in the rainbow?'"
+  ],
+  [
+   "'Нужна картинка или видео'",
+   "'An image or a video is required'"
+  ],
+  [
+   "'На слайде выбрана тишина'",
+   "'Silence is set for this slide'"
+  ],
+  [
+   "'убрать команды и раунды'",
+   "'remove teams and rounds'"
+  ],
+  [
+   "'Команды и раунды убраны'",
+   "'Teams and rounds removed'"
+  ],
+  [
+   "'Файл трека не найден: '",
+   "'Track file not found: '"
+  ],
+  [
+   "'Фон проектора готов: «'",
+   "'Projector background ready: \"'"
+  ],
+  [
+   "'Сдвиг таймера сброшен'",
+   "'Timer offset reset'"
+  ],
+  [
+   "'Обработка PDF: слайд '",
+   "'Processing PDF: slide '"
+  ],
+  [
+   "'показать на проекторе'",
+   "'show on projector'"
+  ],
+  [
+   "'Музыка — весь слайд, '",
+   "'Music — whole slide, '"
+  ],
+  [
+   "'Демо-слайды добавлены'",
+   "'Demo slides added'"
+  ],
+  [
+   "'IndexedDB недоступен'",
+   "'IndexedDB unavailable'"
+  ],
+  [
+   "'Треков в плейлисте: '",
+   "'Tracks in the playlist: '"
+  ],
+  [
+   "'\" aria-label=\"Очки: '",
+   "'\" aria-label=\"Points: '"
+  ],
+  [
+   "'Фон таблицы обновлён'",
+   "'Table background updated'"
+  ],
+  [
+   "'Закрепить раскладку'",
+   "'Pin layout'"
+  ],
+  [
+   "'Фон проектора убран'",
+   "'Projector background removed'"
+  ],
+  [
+   "'не всё так очевидно'",
+   "'not that obvious'"
+  ],
+  [
+   "'Добавлено слайдов: '",
+   "'Slides added: '"
+  ],
+  [
+   "' (ещё клик — снять)'",
+   "' (click again to unset)'"
+  ],
+  [
+   "'Разбор PPTX: слайд '",
+   "'Parsing PPTX: slide '"
+  ],
+  [
+   "'Перемещение блоков'",
+   "'Move blocks'"
+  ],
+  [
+   "'Показать на экране'",
+   "'Show on screen'"
+  ],
+  [
+   "'<span>Пауза</span>'",
+   "'<span>Pause</span>'"
+  ],
+  [
+   "'Трек не сохранён: '",
+   "'Track not saved: '"
+  ],
+  [
+   "'Треки не добавлены'",
+   "'No tracks added'"
+  ],
+  [
+   "'Ссылка скопирована'",
+   "'Link copied'"
+  ],
+  [
+   "'<span>Старт</span>'",
+   "'<span>Start</span>'"
+  ],
+  [
+   "'Музыка вопроса — '",
+   "'Question music — '"
+  ],
+  [
+   "'удалить выбранные'",
+   "'delete selected'"
+  ],
+  [
+   "'музыка вопроса · '",
+   "'question music · '"
+  ],
+  [
+   "'Удалено слайдов: '",
+   "'Slides deleted: '"
+  ],
+  [
+   "' · музыка вопроса'",
+   "' · question music'"
+  ],
+  [
+   "'Спасибо за игру!'",
+   "'Thanks for playing!'"
+  ],
+  [
+   "'Скрыть на экране'",
+   "'Hide on screen'"
+  ],
+  [
+   "'Музыка слайда — '",
+   "'Slide music — '"
+  ],
+  [
+   "'Эверест — 8849 м'",
+   "'Everest — 8849 m'"
+  ],
+  [
+   "'Музыка на слайде'",
+   "'Slide music'"
+  ],
+  [
+   "'» — применено к '",
+   "'» applied to '"
+  ],
+  [
+   "' слайд(ов) из «'",
+   "' slide(s) from \"'"
+  ],
+  [
+   "'экран не найден'",
+   "'screen not found'"
+  ],
+  [
+   "'экран подключён'",
+   "'screen connected'"
+  ],
+  [
+   "'Фон проектора: '",
+   "'Projector background: '"
+  ],
+  [
+   "'Трек не выбран'",
+   "'No track selected'"
+  ],
+  [
+   "'подводим итоги'",
+   "'tallying the results'"
+  ],
+  [
+   "'Музыка играет '",
+   "'Music plays '"
+  ],
+  [
+   "'Команды и очки'",
+   "'Teams & scores'"
+  ],
+  [
+   "'Фоновая музыка'",
+   "'Background music'"
+  ],
+  [
+   "'Схема SmartArt'",
+   "'SmartArt diagram'"
+  ],
+  [
+   "'Звук зумера: '",
+   "'Buzzer sound: '"
+  ],
+  [
+   "'Воспроизвести'",
+   "'Play'"
+  ],
+  [
+   "'Плейлист пуст'",
+   "'Playlist is empty'"
+  ],
+  [
+   "'очистить очки'",
+   "'clear points'"
+  ],
+  [
+   "'Далее &#9654;'",
+   "'Next &#9654;'"
+  ],
+  [
+   "'Очки очищены'",
+   "'Points cleared'"
+  ],
+  [
+   "' · анимация '",
+   "' · animation '"
+  ],
+  [
+   "'Очистить всё'",
+   "'Clear all'"
+  ],
+  [
+   "'Далее · шаг '",
+   "'Next · step '"
+  ],
+  [
+   "'без таймера'",
+   "'no timer'"
+  ],
+  [
+   "'Фон таблицы'",
+   "'Table background'"
+  ],
+  [
+   "' шаг. аним.'",
+   "' anim. steps'"
+  ],
+  [
+   "'Экран квиза'",
+   "'Quiz Screen'"
+  ],
+  [
+   "'время вышло'",
+   "'time is up'"
+  ],
+  [
+   "'Всё очищено'",
+   "'Everything cleared'"
+  ],
+  [
+   "'идёт отсчёт'",
+   "'counting down'"
+  ],
+  [
+   "'нет слайдов'",
+   "'no slides'"
+  ],
+  [
+   "'Внимание: '",
+   "'Note: '"
+  ],
+  [
+   "'скрыть фон'",
+   "'hide background'"
+  ],
+  [
+   "' слайд(ам)'",
+   "' slide(s)'"
+  ],
+  [
+   "'Общий круг'",
+   "'General round'"
+  ],
+  [
+   "' слайд(ов)'",
+   "' slide(s)'"
+  ],
+  [
+   "' до конца'",
+   "' to the end'"
+  ],
+  [
+   "'играет · '",
+   "'playing · '"
+  ],
+  [
+   "'Диаграмма'",
+   "'Chart'"
+  ],
+  [
+   "'Настройки'",
+   "'Settings'"
+  ],
+  [
+   "'Открываю '",
+   "'Opening '"
+  ],
+  [
+   "' · слайд '",
+   "' · slide '"
+  ],
+  [
+   "'Вопрос: '",
+   "'Question: '"
+  ],
+  [
+   "'Разминка'",
+   "'Warm-up'"
+  ],
+  [
+   "'Таймер «'",
+   "'Timer \"'"
+  ],
+  [
+   "', всего '",
+   "', total '"
+  ],
+  [
+   "'выбрано '",
+   "'selected '"
+  ],
+  [
+   "'пауза · '",
+   "'pause · '"
+  ],
+  [
+   "'Канберра'",
+   "'Canberra'"
+  ],
+  [
+   "'Команда '",
+   "'Team '"
+  ],
+  [
+   "'Ответ: '",
+   "'Answer: '"
+  ],
+  [
+   "'Раунд 2'",
+   "'Round 2'"
+  ],
+  [
+   "'Раунд 1'",
+   "'Round 1'"
+  ],
+  [
+   "'ошибка'",
+   "'error'"
+  ],
+  [
+   "'слайд '",
+   "'slide '"
+  ],
+  [
+   "'Таймер'",
+   "'Timer'"
+  ],
+  [
+   "'ВОПРОС'",
+   "'QUESTION'"
+  ],
+  [
+   "'точно?'",
+   "'sure?'"
+  ],
+  [
+   "'Слайды'",
+   "'Slides'"
+  ],
+  [
+   "'Раунд '",
+   "'Round '"
+  ],
+  [
+   "'Музыка'",
+   "'Music'"
+  ],
+  [
+   "'Точно?'",
+   "'Sure?'"
+  ],
+  [
+   "'ОТВЕТ'",
+   "'ANSWER'"
+  ],
+  [
+   "'Пауза'",
+   "'Pause'"
+  ],
+  [
+   "'пауза'",
+   "'pause'"
+  ],
+  [
+   "' с — '",
+   "' s — '"
+  ],
+  [
+   "'Сцена'",
+   "'Stage'"
+  ],
+  [
+   "'Шесть'",
+   "'Six'"
+  ],
+  [
+   "'трек '",
+   "'track '"
+  ],
+  [
+   "'Семь'",
+   "'Seven'"
+  ],
+  [
+   "'выкл'",
+   "'off'"
+  ],
+  [
+   "'КВИЗ'",
+   "'QUIZ'"
+  ],
+  [
+   "' из '",
+   "' of '"
+  ],
+  [
+   "'ах'",
+   "'s'"
+  ],
+  [
+   "' с'",
+   "' s'"
+  ],
+  [
+   "'е'",
+   "''"
+  ]
+ ],
+ "tpl": [
+  [
+   "Срок звучания музыки на слайде. С песней вопроса: столько секунд звучит она — после зумера включается музыка слайда (например, 15 с песни при таймере слайда 60 с). Без песни вопроса: столько секунд звучит сама музыка слайда. Пусто или 0 — песня вопроса играет целиком, музыка слайда — весь слайд",
+   "How long the slide music plays. With a question song: it plays this many seconds — after the buzzer the slide music starts (e.g. 15 s of the song with a 60 s slide timer). Without a question song: the slide music itself plays this many seconds. Empty or 0 — the question song plays in full, the slide music — for the whole slide"
+  ],
+  [
+   "сначала проигрывает шаги анимации слайда (PPTX), а потом листает дальше. Когда время выходит, слайд переключается на следующий сам, музыка слайда играет, пока идёт отсчёт, и умолкает, когда начинается «обратный отсчёт звуком»; для музыкальных вопросов под таймером есть поле",
+   "button first plays the slide animation steps (PPTX), then advances. When time runs out, the slide switches to the next one by itself; slide music plays while the timer runs and goes silent when the \"sound countdown\" starts; for music questions there is a"
+  ],
+  [
+   "(отдельный блок) играет всегда — поверх слайдов, отсчёта и зумера; пока играет музыка слайда или вопроса, фон плавно замолкает и возвращается, когда музыку выключают. У фона те же кнопки, что у основной музыки: старт/пауза, соседние треки и перемотка −10/+10 с.",
+   "(a separate block) always plays — over slides, countdown and buzzer; while slide or question music plays, the background smoothly ducks and returns when the music is stopped. The background has the same controls as the main music: play/pause, adjacent tracks and −10/+10 s seeking."
+  ],
+  [
+   "укажите номера слайдов через запятую — на них таблица включается сама при показе слайда и выключается при уходе с него (такие слайды помечены «★» в списке слайдов). При большом числе команд таблица сама ужимается под экран (шрифт и отступы); ползунок",
+   "field lists slide numbers separated by commas — on those slides the table shows by itself and hides when you leave (such slides are marked with \"★\" in the slide list). With many teams the table shrinks to fit the screen automatically (font and padding); the"
+  ],
+  [
+   "На слайдах с назначенной музыкой вопроса сначала звучит песня вопроса — целиком или заданный срок («Музыка играет»), — после неё звучит зумер «время вышло», а за ним включается музыка слайда. Песни загружаются отдельным списком в блоке «Музыка»",
+   "On slides with assigned question music the question song plays first — in full or for the set term (\"Music plays for\"), — after it the \"time is up\" buzzer sounds, and then the slide music starts. Songs are loaded as a separate list in the Music block"
+  ],
+  [
+   ": галочками у строк (или «выбрать все») отметьте нужные — поля «Секунд на слайде», «Музыка слайда», «Музыка вопроса» и «Музыка играет» применятся ко всем отмеченным сразу; Shift-клик по галочке — диапазон; там же можно удалить выбранные.",
+   ": tick checkboxes on rows (or \"select all\") to mark slides — the \"Seconds per slide\", \"Slide music\", \"Question music\" and \"Music plays for\" fields apply to all marked slides at once; Shift-click a checkbox for a range; selected slides can be deleted there too."
+  ],
+  [
+   "(в верхней панели, в режиме расстановки) и «Раскладка блоков → вернуть расположение и размеры» в настройках возвращают стандартную сетку и стандартные размеры. На узких окнах (до 1150 px) блоки располагаются обычной сеткой.",
+   "(top bar, in arrange mode) and \"Block layout → restore position and sizes\" in the settings bring back the standard grid and sizes. On narrow windows (up to 1150 px) blocks use the normal grid."
+  ],
+  [
+   ": тяните его, чтобы менять размеры — ширина любая, высота не меньше содержимого блока. Положение и размеры запоминаются и переживают перезагрузку; кнопка «Закрепить раскладку» выключает режим и сохраняет результат. Кнопка",
+   ": drag it to resize — any width, height at least the block content. Position and sizes are remembered and survive a reload; the \"Pin layout\" button leaves the mode and saves the result. The"
+  ],
+  [
+   ": песни вопросов загружаются отдельным списком («Музыка → Музыка вопросов»), плейлист и музыка вопросов не смешиваются. Клик по треку назначает его «музыкой вопроса» на текущий слайд (поле под таймером). Переключатель",
+   ": question songs are loaded as a separate list (Music → Question music); the playlist and question music never mix. Clicking a track assigns it as \"question music\" on the current slide (the field under the timer). The"
+  ],
+  [
+   "(Настройки): загрузите картинку или видео и нажмите «показать на проекторе» — экран показывает их, пока вы настраиваете слайды на пульте; «скрыть фон» возвращает текущий слайд. Затемнение (B) действует и поверх фона.",
+   "(Settings): upload an image or a video and press \"show on projector\" — the screen shows it while you prepare slides on the console; \"hide background\" brings the current slide back. Blackout (B) works over the background too."
+  ],
+  [
+   ": кнопка в верхней панели включает режим расстановки — у каждого блока появляется полоска сверху; тяните за неё, и блок ставится в любое место окна (фон в это время расчерчен в клетку). В нижнем углу каждого блока —",
+   ": the top-bar button enables the arrange mode — every block gets a bar on top; drag it to place the block anywhere in the window (the background is grid-ruled while editing). In the bottom corner of every block there is a"
+  ],
+  [
+   "При смене слайда музыка запускается вместе с таймером, умолкает с началом «обратного отсчёта звуком»; песня вопроса звучит заданный срок («Музыка играет»), после неё звучит зумер и включается музыка слайда",
+   "On slide change the music starts together with the timer and goes silent when the \"sound countdown\" begins; the question song plays for the set term (\"Music plays for\"), after it the buzzer sounds and the slide music starts"
+  ],
+  [
+   "Песня музыкального вопроса: звучит первой, когда включён режим «Музыкальные вопросы». Играет целиком или заданный срок («Музыка играет»), после неё звучит зумер, а после зумера включается музыка слайда",
+   "The music-question song: plays first while the \"Music questions\" mode is on. Plays in full or for the set term (\"Music plays for\"); after it the buzzer sounds, and after the buzzer the slide music starts"
+  ],
+  [
+   "— первые три места выделены золотом, серебром и бронзой; при равных итогах выше та команда, у которой больше очков в последнем раунде. Таблица в карточке — в порядке добавления. В поле",
+   "— the first three places are highlighted in gold, silver and bronze; on equal totals the team with more points in the last round ranks higher. The card table keeps entry order. In the"
+  ],
+  [
+   "выводит таблицу на проектор поверх выбранного заранее фона: текущий слайд (затемняется), чёрный или своя картинка («+ картинка фона»). На экране и в предпросмотре пульта команды",
+   "button puts the table on the projector over a background chosen in advance: the current slide (dimmed), black, or your own image (\"+ background image\"). On the screen and in the console preview teams are"
+  ],
+  [
+   "в настройках включает режим: на слайде сначала звучит песня вопроса — целиком или заданный срок «Музыка играет» (под названием трека виден обратный отсчёт), — после неё звучит",
+   "switch in the settings enables the mode: on a slide the question song plays first — in full or for the set \"Music plays for\" term (a countdown is shown under the track name), — after it comes the"
+  ],
+  [
+   "Режим расстановки: у блоков появляется верхняя полоска — тяните её, и блок ставится в любое место окна; в нижнем углу — уголок размера. Положение и размеры запоминаются",
+   "Arrange mode: blocks get a top bar — drag it to place the block anywhere in the window; in the bottom corner there is a size handle. Position and sizes are remembered"
+  ],
+  [
+   "Добавьте команды и раунды: очки за раунд вписываются в таблицу, итог считается сам. Кнопка «Показать на экране» выводит таблицу на проектор поверх выбранного фона.",
+   "Add teams and rounds: per-round points go into the table, the total is computed automatically. The \"Show on screen\" button puts the table on the projector over the chosen background."
+  ],
+  [
+   "«время вышло» и включается музыка слайда, а без песни вопроса срок ограничивает саму музыку слайда. В блоке «Музыка» есть перемотка: полоса позиции трека и кнопки",
+   "\"time is up\" signal, then the slide music starts; without a question song the term limits the slide music itself. The Music block has seeking: a track position bar and buttons"
+  ],
+  [
+   "— ползунок в настройках: музыка включается и выключается без резкого скачка, а к самому концу трека плавно уходит в тишину — переход к следующему без обрыва.",
+   "— a slider in the settings: music starts and stops without a jump, and fades to silence near the end of the track — a seamless transition to the next one."
+  ],
+  [
+   "Совет: если в панели предпросмотра второе окно не открывается — нажмите «Открыть в новой вкладке» над панелью предпросмотра и повторите там.",
+   "Tip: if the second window does not open from the preview panel — press \"Open in new tab\" above the preview panel and retry there."
+  ],
+  [
+   "Номера слайдов через запятую: на них таблица команд включается сама при показе слайда (★ в списке слайдов) и выключается при уходе с него",
+   "Slide numbers, comma-separated: on them the team table shows by itself (★ in the slide list) and hides when you leave"
+  ],
+  [
+   "(тот же звук, громкость и «где звучат сигналы», что у таймера), а после зумера включается музыка слайда — плейлист или назначенный трек.",
+   "(the same sound, volume and \"where signals play\" as the timer), and after the buzzer the slide music starts — the playlist or the assigned track."
+  ],
+  [
+   "— срок звучания песни вопроса (например, 15 с песни при таймере слайда 60 с; пусто — песня играет целиком); после песни вопроса звучит",
+   "— how long the question song plays (e.g. 15 s of the song with a 60 s slide timer; empty — the song plays in full); after the question song comes the"
+  ],
+  [
+   ") открывает окно — листайте слайды стрелками, не переключая проектор; «Показать на проекторе» (Enter) выводит открытый слайд на экран.",
+   ") opens a window — flip through slides with arrows without switching the projector; \"Show on projector\" (Enter) puts the open slide on the screen."
+  ],
+  [
+   "— ползунком над списком. Второе окно можно и закрыть — просто откройте ссылку ниже в новой вкладке и перетащите её на проектор.",
+   "— slider above the list. The second window can also be closed — just open the link below in a new tab and drag it to the projector."
+  ],
+  [
+   "— это размер на экране проектора; цифры таймера на пульте — обычного размера, как у кнопок, и от ползунка не зависят.",
+   "— is the size on the projector screen; the timer digits on the console are regular button size and do not depend on the slider."
+  ],
+  [
+   "Картинка или видео на весь экран проектора: пока фон показан, можно настраивать слайды на пульте — экран не меняется",
+   "An image or a video across the whole projector screen: while the background is shown you can prepare slides on the console — the screen does not change"
+  ],
+  [
+   "Вернуть расположение и размеры всех блоков к стандартным: обычная сетка в три колонки, размеры — по содержимому",
+   "Restore position and sizes of all blocks to defaults: the normal three-column grid, sizes — by content"
+  ],
+  [
+   "Вернуть расположение и размеры блоков к стандартным: обычная сетка в три колонки, размеры — по содержимому",
+   "Restore block position and sizes to defaults: the normal three-column grid, sizes — by content"
+  ],
+  [
+   "фон звучит поверх всего — слайдов, отсчёта и зумера; замолкает, пока играет музыка слайда или вопроса",
+   "plays over everything — slides, countdown and buzzer; ducks while slide or question music plays"
+  ],
+  [
+   "— ручная подстройка. Таблицу видно и при смене слайдов — очки удобно заполнять между раундами.",
+   "— manual fine-tuning. The table stays visible across slide changes — convenient to enter points between rounds."
+  ],
+  [
+   "(загрузите любой файл — он прозвучит вместо встроенного сигнала и на пульте, и на проекторе),",
+   "(upload any file — it plays instead of the built-in signal, on both the console and the projector),"
+  ],
+  [
+   "клик по треку — назначить музыкой вопроса на текущий слайд (или снять, если уже назначен)",
+   "click a track to set it as question music on the current slide (or unset if already set)"
+  ],
+  [
+   ": клик по миниатюре в списке (или кнопка «Предпросмотр» в карточке «Слайды», клавиша",
+   ": click a thumbnail in the list (or the Preview button in the Slides card, key"
+  ],
+  [
+   "стрелки — листать · Enter — на проектор · Esc — закрыть · проектор не переключается",
+   "arrows — flip · Enter — to projector · Esc — close · the projector is not switched"
+  ],
+  [
+   ": впишите названия команд, очки за каждый раунд — итог считается сам. Кнопка",
+   ": type team names and per-round points — the total is computed automatically. The"
+  ],
+  [
+   "Управляйте квизом с этого пульта: слайды, таймер, музыка, затемнение. Кнопка",
+   "Run the quiz from this console: slides, timer, music, blackout. The"
+  ],
+  [
+   "откройте окно пульта и загрузите презентацию (PDF, PPTX или картинки)",
+   "open the console window and load a presentation (PDF, PPTX or images)"
+  ],
+  [
+   "Загрузить любой mp3 — он прозвучит вместо синтезированного сигнала",
+   "Upload any mp3 — it plays instead of the synthesized signal"
+  ],
+  [
+   "Номера слайдов, на которых таблица очков включается автоматически",
+   "Slide numbers on which the score table shows automatically"
+  ],
+  [
+   "Окно предпросмотра: листайте слайды, не переключая проектор",
+   "Preview window: flip through slides without switching the projector"
+  ],
+  [
+   "Загрузите презентацию (PDF, PPTX или картинки PNG/JPG)",
+   "Load a presentation (PDF, PPTX or PNG/JPG images)"
+  ],
+  [
+   "кнопка «Старт» активна — она запускает музыку слайда.",
+   "the Start button is active — it starts the slide music."
+  ],
+  [
+   "Сдвиг таймера по горизонтали, процентов ширины экрана",
+   "Timer horizontal shift, percent of screen width"
+  ],
+  [
+   "Высота блока слайдов — процент высоты окна браузера",
+   "Height of the slides block — percent of the browser window height"
+  ],
+  [
+   "Сдвиг таймера по вертикали, процентов высоты экрана",
+   "Timer vertical shift, percent of screen height"
+  ],
+  [
+   "(или кликните внутри окна — оно развернётся само).",
+   "(or click inside the window — it goes fullscreen by itself)."
+  ],
+  [
+   "— точная подстройка положения таймера на слайде,",
+   "— fine-tunes the timer position on the slide,"
+  ],
+  [
+   "Перетащите это окно на экран проектора (Windows:",
+   "Drag this window to the projector screen (Windows:"
+  ],
+  [
+   "упорядочены по убыванию итога с нумерацией мест",
+   "ordered by total, descending, with place numbers"
+  ],
+  [
+   "Плавное нарастание и затухание музыки, секунд",
+   "Smooth music fade in/out, seconds"
+  ],
+  [
+   "— откроется второе окно браузера со слайдами.",
+   "— a second browser window with the slides opens."
+  ],
+  [
+   "Множитель размера таблицы команд на экране",
+   "Team table size multiplier on the screen"
+  ],
+  [
+   "или нажмите «Демо». Таймер по умолчанию —",
+   "or press \"Demo\". Default timer —"
+  ],
+  [
+   "(с встроенными анимациями) или картинки.",
+   "(with built-in animations) or images."
+  ],
+  [
+   "— время и музыка ниже применяются к ним",
+   "— the time and music below apply to them"
+  ],
+  [
+   "Разверните его на весь экран клавишей",
+   "Switch it to fullscreen with"
+  ],
+  [
+   "Громкость зумера и звукового отсчёта",
+   "Buzzer and sound countdown volume"
+  ],
+  [
+   "добавьте mp3 — будут играть по кругу",
+   "add mp3 files — they will play in a loop"
+  ],
+  [
+   "Автозапуск таймера при смене слайда",
+   "Auto-start timer on slide change"
+  ],
+  [
+   "Музыка слайда — вместе с таймером",
+   "Slide music — together with the timer"
+  ],
+  [
+   "экран скрыт — нажмите B на пульте",
+   "screen hidden — press B on the console"
+  ],
+  [
+   "Звуковой отсчёт последних секунд",
+   "Sound countdown of the last seconds"
+  ],
+  [
+   "Фон таблицы очков на проекторе",
+   "Score table background on the projector"
+  ],
+  [
+   "Автопереход на следующий слайд",
+   "Auto-advance to the next slide"
+  ],
+  [
+   "вернуть расположение и размеры",
+   "restore position and sizes"
+  ],
+  [
+   "Перемотать вперёд на 10 секунд",
+   "Forward 10 seconds"
+  ],
+  [
+   "Плавное нарастание и затухание",
+   "Smooth fade in/out"
+  ],
+  [
+   "Фон проектора — картинка/видео",
+   "Projector background — image/video"
+  ],
+  [
+   "Как вывести слайды на проектор",
+   "How to show slides on the projector"
+  ],
+  [
+   "Затемнить экран проектора (B)",
+   "Black out the projector screen (B)"
+  ],
+  [
+   "Перемотать назад на 10 секунд",
+   "Rewind 10 seconds"
+  ],
+  [
+   "Предпросмотр текущего слайда",
+   "Current slide preview"
+  ],
+  [
+   "Позиция таймера на проекторе",
+   "Timer position on the projector"
+  ],
+  [
+   "Размер таймера на проекторе",
+   "Timer size on the projector"
+  ],
+  [
+   "Длительность музыки слайда",
+   "Slide music duration"
+  ],
+  [
+   "Где звучат сигналы таймера",
+   "Where timer signals play"
+  ],
+  [
+   "Команды и очки по раундам",
+   "Teams and scores by rounds"
+  ],
+  [
+   "Таймер виден на проекторе",
+   "Timer visible on the projector"
+  ],
+  [
+   "Прогресс-бар на проекторе",
+   "Progress bar on the projector"
+  ],
+  [
+   "«Таблица сама на слайдах»",
+   "\"Auto table on slides\""
+  ],
+  [
+   "«Открыть окно проектора»",
+   "\"Open projector window\""
+  ],
+  [
+   "Громкость фоновой музыки",
+   "Background music volume"
+  ],
+  [
+   "Ссылка экрана проектора:",
+   "Projector screen link:"
+  ],
+  [
+   "Состояние окна проектора",
+   "Projector window status"
+  ],
+  [
+   "Размер таблицы на экране",
+   "Table size on screen"
+  ],
+  [
+   "убрать команды и раунды",
+   "remove teams and rounds"
+  ],
+  [
+   "Несколько слайдов сразу",
+   "Multiple slides at once"
+  ],
+  [
+   "Таблица сама на слайдах",
+   "Auto table on slides"
+  ],
+  [
+   "Как вывести на проектор",
+   "How to show on the projector"
+  ],
+  [
+   "+ PDF / PPTX / картинки",
+   "+ PDF / PPTX / images"
+  ],
+  [
+   "Ссылка экрана проектора",
+   "Projector screen link"
+  ],
+  [
+   "Обратный отсчёт звуком",
+   "Sound countdown"
+  ],
+  [
+   "Сигналы таймера звучат",
+   "Timer signals play"
+  ],
+  [
+   "Открыть окно проектора",
+   "Open projector window"
+  ],
+  [
+   "Текущий слайд и таймер",
+   "Current slide and timer"
+  ],
+  [
+   "«Музыкальные вопросы»",
+   "\"Music questions\""
+  ],
+  [
+   "Показать на проекторе",
+   "Show on projector"
+  ],
+  [
+   "показать на проекторе",
+   "show on projector"
+  ],
+  [
+   "Время по умолчанию, с",
+   "Default time, s"
+  ],
+  [
+   "Высота списка слайдов",
+   "Slide list height"
+  ],
+  [
+   "Позиция в треке фона",
+   "Background track position"
+  ],
+  [
+   "«Сбросить раскладку»",
+   "\"Reset layout\""
+  ],
+  [
+   "«Показать на экране»",
+   "\"Show on screen\""
+  ],
+  [
+   "Предпросмотр слайдов",
+   "Slide preview"
+  ],
+  [
+   "Предпросмотр слайда",
+   "Slide preview"
+  ],
+  [
+   "Свой mp3 для зумера",
+   "Custom mp3 for the buzzer"
+  ],
+  [
+   "Нет связи с пультом",
+   "No connection to the console"
+  ],
+  [
+   "Слайды не загружены",
+   "Slides not loaded"
+  ],
+  [
+   "Зумер «время вышло»",
+   "Buzzer \"time is up\""
+  ],
+  [
+   "зумер «время вышло»",
+   "\"time is up\" buzzer"
+  ],
+  [
+   "свой mp3 для зумера",
+   "custom mp3 for the buzzer"
+  ],
+  [
+   "Музыкальные вопросы",
+   "Music questions"
+  ],
+  [
+   "Музыка и настройки",
+   "Music and settings"
+  ],
+  [
+   "фон: текущий слайд",
+   "background: current slide"
+  ],
+  [
+   "Треки не добавлены",
+   "No tracks added"
+  ],
+  [
+   "фон: своя картинка",
+   "background: custom image"
+  ],
+  [
+   "фон: чёрный",
+   "background: black"
+  ],
+  [
+   "Сбросить раскладку",
+   "Reset layout"
+  ],
+  [
+   "Перемещение блоков",
+   "Move blocks"
+  ],
+  [
+   "Показать на экране",
+   "Show on screen"
+  ],
+  [
+   "Секунд на слайде:",
+   "Seconds per slide:"
+  ],
+  [
+   "Ещё в настройках:",
+   "Also in the settings:"
+  ],
+  [
+   "применить ко всем",
+   "apply to all"
+  ],
+  [
+   "сдвиг таймера X/Y",
+   "timer shift X/Y"
+  ],
+  [
+   "Слайд презентации",
+   "Presentation slide"
+  ],
+  [
+   "удалить выбранные",
+   "delete selected"
+  ],
+  [
+   "анимация · слайды",
+   "animation · slides"
+  ],
+  [
+   "Громкость зумера",
+   "Buzzer volume"
+  ],
+  [
+   "Раскладка блоков",
+   "Block layout"
+  ],
+  [
+   "Выбрано слайдов:",
+   "Slides selected:"
+  ],
+  [
+   "Справа по центру",
+   "Right center"
+  ],
+  [
+   "Громкость музыки",
+   "Music volume"
+  ],
+  [
+   "«Команды и очки»",
+   "\"Teams & scores\""
+  ],
+  [
+   "«Размер таблицы»",
+   "\"Table size\""
+  ],
+  [
+   "пульт + проектор",
+   "console + projector"
+  ],
+  [
+   "Сверху в центре",
+   "Top center"
+  ],
+  [
+   "экран не найден",
+   "screen not found"
+  ],
+  [
+   "Позиция в треке",
+   "Track position"
+  ],
+  [
+   "Музыка вопросов",
+   "Question music"
+  ],
+  [
+   "«Музыка играет»",
+   "\"Music plays for\""
+  ],
+  [
+   "+ картинка фона",
+   "+ background image"
+  ],
+  [
+   "Слева по центру",
+   "Left center"
+  ],
+  [
+   "Предыдущий трек",
+   "Previous track"
+  ],
+  [
+   "только проектор",
+   "projector only"
+  ],
+  [
+   "Сдвиг таймера X",
+   "Timer shift X"
+  ],
+  [
+   "Слайд не выбран",
+   "No slide selected"
+  ],
+  [
+   "Музыка вопроса:",
+   "Question music:"
+  ],
+  [
+   "Экран проектора",
+   "Projector screen"
+  ],
+  [
+   "Позиция таймера",
+   "Timer position"
+  ],
+  [
+   "Сдвиг таймера Y",
+   "Timer shift Y"
+  ],
+  [
+   "Горячие клавиши",
+   "Hotkeys"
+  ],
+  [
+   "сбросить у всех",
+   "reset for all"
+  ],
+  [
+   "Фоновая музыка",
+   "Background music"
+  ],
+  [
+   "Следующий трек",
+   "Next track"
+  ],
+  [
+   "Снизу в центре",
+   "Bottom center"
+  ],
+  [
+   "размер таймера",
+   "timer size"
+  ],
+  [
+   "№, напр. 5, 12",
+   "No., e.g. 5, 12"
+  ],
+  [
+   "экран затемнён",
+   "screen darkened"
+  ],
+  [
+   "Размер таймера",
+   "Timer size"
+  ],
+  [
+   "уголок размера",
+   "size corner"
+  ],
+  [
+   "Музыка слайда:",
+   "Slide music:"
+  ],
+  [
+   "Команды и очки",
+   "Teams & scores"
+  ],
+  [
+   "Музыка играет:",
+   "Music plays for:"
+  ],
+  [
+   "Загрузите PDF,",
+   "Load a PDF,"
+  ],
+  [
+   "Играет всегда",
+   "Always playing"
+  ],
+  [
+   "очистить очки",
+   "clear points"
+  ],
+  [
+   "&#9664; Назад",
+   "&#9664; Back"
+  ],
+  [
+   "Фон проектора",
+   "Projector background"
+  ],
+  [
+   "Высота списка",
+   "List height"
+  ],
+  [
+   "Сверху справа",
+   "Top right"
+  ],
+  [
+   "Воспроизвести",
+   "Play"
+  ],
+  [
+   "Плейлист пуст",
+   "Playlist is empty"
+  ],
+  [
+   "Далее &#9654;",
+   "Next &#9654;"
+  ],
+  [
+   "только пульт",
+   "console only"
+  ],
+  [
+   "Предпросмотр",
+   "Preview"
+  ],
+  [
+   "Снизу справа",
+   "Bottom right"
+  ],
+  [
+   "предпросмотр",
+   "preview"
+  ],
+  [
+   "Сверху слева",
+   "Top left"
+  ],
+  [
+   "Очистить всё",
+   "Clear all"
+  ],
+  [
+   "Снизу слева",
+   "Bottom left"
+  ],
+  [
+   "нет слайдов",
+   "no slides"
+  ],
+  [
+   "Скопировать",
+   "Copy"
+  ],
+  [
+   "колокольчик",
+   "bell"
+  ],
+  [
+   "без таймера",
+   "no timer"
+  ],
+  [
+   "&#8722;30 с",
+   "&#8722;30 s"
+  ],
+  [
+   "Фон таблицы",
+   "Table background"
+  ],
+  [
+   ". На слайде",
+   ". On a slide"
+  ],
+  [
+   "выбрать все",
+   "select all"
+  ],
+  [
+   "Слайдов нет",
+   "No slides"
+  ],
+  [
+   "без времени",
+   "with no time"
+  ],
+  [
+   "&#8722;10 с",
+   "&#8722;10 s"
+  ],
+  [
+   "Звук зумера",
+   "Buzzer sound"
+  ],
+  [
+   "снять выбор",
+   "clear selection"
+  ],
+  [
+   "нет треков",
+   "no tracks"
+  ],
+  [
+   "весь слайд",
+   "whole slide"
+  ],
+  [
+   "след. трек",
+   "next track"
+  ],
+  [
+   "Квиз-пульт",
+   "Quiz Console"
+  ],
+  [
+   "выбрано 0",
+   "selected 0"
+  ],
+  [
+   "По центру",
+   "Center"
+  ],
+  [
+   "будильник",
+   "alarm"
+  ],
+  [
+   "проверить",
+   "test"
+  ],
+  [
+   "−10/+10 с",
+   "−10/+10 s"
+  ],
+  [
+   "+ Команда",
+   "+ Team"
+  ],
+  [
+   "Настройки",
+   "Settings"
+  ],
+  [
+   "свой mp3",
+   "custom mp3"
+  ],
+  [
+   "+ Раунд",
+   "+ Round"
+  ],
+  [
+   "+ треки",
+   "+ tracks"
+  ],
+  [
+   "за 30 с",
+   "last 30 s"
+  ],
+  [
+   "за 15 с",
+   "last 15 s"
+  ],
+  [
+   "за 10 с",
+   "last 10 s"
+  ],
+  [
+   "Закрыть",
+   "Close"
+  ],
+  [
+   "Нажмите",
+   "Press"
+  ],
+  [
+   "+ Треки",
+   "+ Tracks"
+  ],
+  [
+   "«Далее»",
+   "\"Next\""
+  ],
+  [
+   "за 5 с",
+   "last 5 s"
+  ],
+  [
+   "таймер",
+   "timer"
+  ],
+  [
+   "убрать",
+   "remove"
+  ],
+  [
+   "Слайды",
+   "Slides"
+  ],
+  [
+   "+ файл",
+   "+ file"
+  ],
+  [
+   "сирена",
+   "siren"
+  ],
+  [
+   "шторка",
+   "blackout"
+  ],
+  [
+   "Музыка",
+   "Music"
+  ],
+  [
+   "музыка",
+   "music"
+  ],
+  [
+   "Старт",
+   "Start"
+  ],
+  [
+   "+30 с",
+   "+30 s"
+  ],
+  [
+   "1.5 с",
+   "1.5 s"
+  ],
+  [
+   "сброс",
+   "reset"
+  ],
+  [
+   "Сброс",
+   "Reset"
+  ],
+  [
+   "+10 с",
+   "+10 s"
+  ],
+  [
+   "зумер",
+   "buzzer"
+  ],
+  [
+   "выкл",
+   "off"
+  ],
+  [
+   "Блок",
+   "The"
+  ],
+  [
+   "Демо",
+   "Demo"
+  ],
+  [
+   "с.",
+   "s."
+  ],
+  [
+   "с",
+   "s"
+  ],
+  [
+   "Экран квиза",
+   "Quiz Screen"
+  ],
+  [
+   "ПУЛЬТ ВЕДУЩЕГО",
+   "HOST CONSOLE"
+  ],
+  [
+   "ЭКРАН ПРОЕКТОРА",
+   "PROJECTOR SCREEN"
+  ],
+  [
+   "сцена и таймер",
+   "stage and timer"
+  ],
+  [
+   "музыка и настройки",
+   "music and settings"
+  ],
+  [
+   "предпросмотр слайдов",
+   "slide preview"
+  ],
+  [
+   "справка",
+   "help"
+  ],
+  [
+   "слайды",
+   "slides"
+  ]
+ ]
+}
