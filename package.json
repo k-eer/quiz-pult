@@ -1,0 +1,12 @@
+{
+  "name": "quiz-pult",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Офлайн-квиз для ведущего: пульт и экран проектора в одном HTML-файле (PDF/PPTX, таймер, музыка, таблица очков)",
+  "scripts": {
+    "build": "node scripts/quiz-src/build.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "3.11.174"
+  }
+}

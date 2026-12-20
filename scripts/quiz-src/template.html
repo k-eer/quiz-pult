@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru" data-mode="pult">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квиз-пульт</title>
+<script>
+(function () {
+  var m = /display/.test(location.hash) ? 'display' : 'pult';
+  document.documentElement.dataset.mode = m;
+  if (m === 'display') document.title = 'Экран квиза';
+})();
+</script>
+<!--APP_CSS-->
+</head>
+<body>
+
+<!-- ============================ ПУЛЬТ ВЕДУЩЕГО ============================ -->
+<div class="pult">
+  <header class="topbar">
+    <div class="conn" id="connBox" title="Состояние окна проектора">
+      <span class="dot" id="connDot"></span>
+      <span id="connText">экран не найден</span>
+    </div>
+    <div class="keys" aria-label="Горячие клавиши">
+      <span><kbd>&#8592;</kbd><kbd>&#8594;</kbd> анимация · слайды</span>
+      <span><kbd>Space</kbd> таймер</span>
+      <span><kbd>R</kbd> сброс</span>
+      <span><kbd>B</kbd> шторка</span>
+      <span><kbd>M</kbd> музыка</span>
+      <span><kbd>N</kbd> след. трек</span>
+      <span><kbd>P</kbd> предпросмотр</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnLayout" type="button" title="Режим расстановки: у блоков появляется верхняя полоска — тяните её, и блок ставится в любое место окна; в нижнем углу — уголок размера. Положение и размеры запоминаются">Перемещение блоков</button>
+      <button class="btn" id="btnLayoutResetTop" type="button" hidden title="Вернуть расположение и размеры всех блоков к стандартным: обычная сетка в три колонки, размеры — по содержимому">Сбросить раскладку</button>
+      <button class="btn" id="btnHelp" type="button">Как вывести на проектор</button>
+      <button class="btn btn-primary" id="btnOpenDisplay" type="button">Открыть окно проектора</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- ---------- слайды ---------- -->
+    <section class="col" aria-label="Слайды">
+      <div class="card" data-block="slides">
+        <div class="card-head">
+          <h2>Слайды</h2>
+          <span class="count" id="slideCount">0</span>
+          <span class="count sel-count" id="selCount" hidden>выбрано 0</span>
+          <div class="head-actions">
+            <label class="btn btn-small" for="filePdf" tabindex="0">+ PDF / PPTX / картинки</label>
+            <input type="file" id="filePdf" accept=".pdf,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/png,image/jpeg,image/webp" multiple hidden>
+            <button class="btn btn-small" id="btnSlidePrev" type="button" title="Окно предпросмотра: листайте слайды, не переключая проектор">Предпросмотр</button>
+            <button class="btn btn-small" id="btnDemo" type="button">Демо</button>
+            <button class="btn btn-small btn-danger-ghost" id="btnClear" type="button">Очистить всё</button>
+            <button class="linkbtn" id="btnSelAll" type="button">выбрать все</button>
+            <button class="linkbtn" id="btnSelNone" type="button" hidden>снять выбор</button>
+          </div>
+        </div>
+        <div class="progress" id="prog" hidden>
+          <div class="progress-bar-wrap"><div class="progress-bar" id="progBar"></div></div>
+          <span id="progText"></span>
+        </div>
+        <div class="slides-h-row" title="Высота блока слайдов — процент высоты окна браузера">
+          <span>Высота списка</span>
+          <input type="range" id="setSlidesH" min="20" max="95" step="5" value="52" aria-label="Высота списка слайдов">
+          <span class="size-val" id="slidesHVal">52%</span>
+        </div>
+        <div class="slides-list" id="slidesList"></div>
+        <div class="empty" id="slidesEmpty">
+          Загрузите презентацию (PDF, PPTX или картинки PNG/JPG)<br>
+          или нажмите «Демо». Таймер по умолчанию — <span id="emptyDef">60</span> с.
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- сцена и таймер ---------- -->
+    <section class="col col-stage" aria-label="Текущий слайд и таймер">
+      <div class="card" data-block="stage">
+        <div class="preview">
+          <img id="curImg" alt="Предпросмотр текущего слайда">
+          <div class="dom-mount" id="curDom" hidden></div>
+          <div class="preview-empty" id="prevEmpty">Слайд не выбран</div>
+          <div class="blackout-tag" id="boTag" hidden>экран затемнён</div>
+          <div class="mini-pill" id="miniPill" hidden><span id="mpDigits">00:00</span></div>
+          <div class="preview-score" id="prevScore" data-bg="slide">
+            <div class="ps-bg" id="prevScoreBg"></div>
+            <div class="sb-table ps-table" id="prevScoreTable"></div>
+          </div>
+        </div>
+        <div class="nav-row">
+          <button class="btn nav-btn" id="btnPrev" type="button">&#9664; Назад</button>
+          <button class="btn btn-primary nav-btn" id="btnNext" type="button">Далее &#9654;</button>
+        </div>
+        <div class="stage-progress" id="stageProg" hidden>
+          <div class="sp-bar"><i id="spFill"></i></div>
+          <span class="sp-label" id="spLabel"></span>
+        </div>
+      </div>
+      <div class="card timer-card" data-block="timer">
+        <div class="timer-top">
+          <div class="digits" id="digits">00:00</div>
+          <span class="tstate muted" id="tstate">нет слайдов</span>
+        </div>
+        <div class="timer-btns">
+          <button class="btn btn-primary" id="btnStart" type="button">Старт</button>
+          <button class="btn" id="btnReset" type="button">Сброс</button>
+          <button class="btn" id="btnMinus" type="button">&#8722;30 с</button>
+          <button class="btn" id="btnPlus" type="button">+30 с</button>
+        </div>
+        <div class="sel-bar" id="selBar" hidden>
+          <span class="sel-bar-txt">Выбрано слайдов: <b id="selNum">0</b> — время и музыка ниже применяются к ним</span>
+          <span class="sel-bar-acts">
+            <button class="linkbtn" id="btnSelClear" type="button">снять выбор</button>
+            <button class="linkbtn" id="btnSelDel" type="button">удалить выбранные</button>
+          </span>
+        </div>
+        <div class="timer-set">
+          <label for="secInput">Секунд на слайде:</label>
+          <input type="number" id="secInput" min="0" max="5400" step="5" inputmode="numeric">
+          <div class="chips" id="secChips">
+            <button type="button" data-sec="30">30</button>
+            <button type="button" data-sec="60">60</button>
+            <button type="button" data-sec="90">90</button>
+            <button type="button" data-sec="120">120</button>
+            <button type="button" data-sec="0">без таймера</button>
+          </div>
+          <button class="linkbtn" id="btnAll" type="button">применить ко всем</button>
+        </div>
+        <div class="timer-set music-set">
+          <label for="slideMusic">Музыка слайда:</label>
+          <select id="slideMusic" class="sel" disabled><option value="">нет треков</option></select>
+          <button class="linkbtn" id="btnMusicAllOff" type="button" hidden>сбросить у всех</button>
+        </div>
+        <div class="timer-set music-set">
+          <label for="qMusic" title="Песня музыкального вопроса: звучит первой, когда включён режим «Музыкальные вопросы». Играет целиком или заданный срок («Музыка играет»), после неё звучит зумер, а после зумера включается музыка слайда">Музыка вопроса:</label>
+          <select id="qMusic" class="sel" disabled><option value="">нет треков</option></select>
+        </div>
+        <div class="timer-set music-set">
+          <label for="slideMusicSec">Музыка играет:</label>
+          <input type="number" id="slideMusicSec" min="0" max="5400" step="1" inputmode="numeric" title="Срок звучания музыки на слайде. С песней вопроса: столько секунд звучит она — после зумера включается музыка слайда (например, 15 с песни при таймере слайда 60 с). Без песни вопроса: столько секунд звучит сама музыка слайда. Пусто или 0 — песня вопроса играет целиком, музыка слайда — весь слайд" disabled>
+          <span class="mus-note">с</span>
+          <div class="chips" id="musicSecChips" role="group" aria-label="Длительность музыки слайда">
+            <button type="button" data-sec="10">10</button>
+            <button type="button" data-sec="15">15</button>
+            <button type="button" data-sec="30">30</button>
+            <button type="button" data-sec="0">весь слайд</button>
+          </div>
+          <button class="linkbtn" id="btnMusicSecAllOff" type="button" hidden>сбросить у всех</button>
+        </div>
+        <button class="btn btn-blackout" id="btnBlackout" type="button">Затемнить экран проектора (B)</button>
+      </div>
+    </section>
+
+    <!-- ---------- музыка и настройки ---------- -->
+    <section class="col col-side" aria-label="Музыка и настройки">
+      <div class="card music-card" data-block="music">
+        <div class="card-head">
+          <h2>Музыка</h2>
+          <div class="head-actions">
+            <label class="btn btn-small" for="fileMusic" tabindex="0">+ Треки</label>
+            <input type="file" id="fileMusic" accept="audio/*" multiple hidden>
+          </div>
+        </div>
+        <div class="music-now">
+          <button class="btn-play" id="btnPlay" type="button" aria-label="Воспроизвести"></button>
+          <div class="music-meta">
+            <div class="music-name" id="musicName">Плейлист пуст</div>
+            <div class="music-sub" id="musicSub">добавьте mp3 — будут играть по кругу</div>
+          </div>
+          <div class="music-nav">
+            <button class="btn btn-icon" id="btnPrevTrack" type="button" aria-label="Предыдущий трек"></button>
+            <button class="btn btn-icon" id="btnNextTrack" type="button" aria-label="Следующий трек"></button>
+          </div>
+        </div>
+        <div class="music-seek">
+          <button class="btn btn-seek" id="btnSeekBack" type="button" title="Перемотать назад на 10 секунд" aria-label="Перемотать назад на 10 секунд">&#8722;10 с</button>
+          <input type="range" id="seekRange" min="0" max="1000" step="1" value="0" disabled aria-label="Позиция в треке">
+          <button class="btn btn-seek" id="btnSeekFwd" type="button" title="Перемотать вперёд на 10 секунд" aria-label="Перемотать вперёд на 10 секунд">+10 с</button>
+          <span class="seek-time" id="seekTime">--:-- / --:--</span>
+        </div>
+        <input type="range" id="vol" min="0" max="100" value="80" aria-label="Громкость музыки">
+        <div class="music-list" id="musicList"></div>
+        <div class="qmusic-block">
+          <div class="qmusic-head">
+            <span class="qmusic-title">Музыка вопросов</span>
+            <label class="btn btn-small" for="fileQMusic" tabindex="0">+ треки</label>
+            <input type="file" id="fileQMusic" accept="audio/*" multiple hidden>
+          </div>
+          <div class="music-list qmusic-list" id="qmusicList"></div>
+          <div class="qmusic-note">клик по треку — назначить музыкой вопроса на текущий слайд (или снять, если уже назначен)</div>
+        </div>
+      </div>
+
+      <div class="card bgm-card" data-block="bgm">
+        <div class="card-head">
+          <h2>Фоновая музыка</h2>
+          <div class="head-actions">
+            <label class="btn btn-small" for="fileBgm" tabindex="0">+ Треки</label>
+            <input type="file" id="fileBgm" accept="audio/*" multiple hidden>
+          </div>
+        </div>
+        <label class="set-row"><span>Играет всегда</span>
+          <input type="checkbox" class="switch" id="setBgmOn"></label>
+        <div class="music-now bgm-now">
+          <button class="btn-play" id="bgmPlay" type="button" aria-label="Воспроизвести"></button>
+          <div class="music-meta">
+            <div class="music-name" id="bgmName">Треки не добавлены</div>
+            <div class="music-sub" id="bgmSub">фон звучит поверх всего — слайдов, отсчёта и зумера; замолкает, пока играет музыка слайда или вопроса</div>
+          </div>
+          <div class="music-nav">
+            <button class="btn btn-icon" id="bgmPrevTrack" type="button" aria-label="Предыдущий трек"></button>
+            <button class="btn btn-icon" id="bgmNextTrack" type="button" aria-label="Следующий трек"></button>
+          </div>
+        </div>
+        <div class="music-seek">
+          <button class="btn btn-seek" id="bgmSeekBack" type="button" title="Перемотать назад на 10 секунд" aria-label="Перемотать назад на 10 секунд">&#8722;10 с</button>
+          <input type="range" id="bgmSeekRange" min="0" max="1000" step="1" value="0" disabled aria-label="Позиция в треке фона">
+          <button class="btn btn-seek" id="bgmSeekFwd" type="button" title="Перемотать вперёд на 10 секунд" aria-label="Перемотать вперёд на 10 секунд">+10 с</button>
+          <span class="seek-time" id="bgmSeekTime">--:-- / --:--</span>
+        </div>
+        <input type="range" id="bgmVol" min="0" max="100" value="30" aria-label="Громкость фоновой музыки">
+        <div class="music-list bgm-list" id="bgmList"></div>
+      </div>
+
+      <div class="card settings-card" data-block="settings">
+        <div class="card-head"><h2>Настройки</h2></div>
+        <label class="set-row"><span>Автозапуск таймера при смене слайда</span>
+          <input type="checkbox" class="switch" id="setAuto" checked></label>
+        <label class="set-row"><span>Автопереход на следующий слайд</span>
+          <input type="checkbox" class="switch" id="setAutoNext" checked></label>
+        <label class="set-row" title="При смене слайда музыка запускается вместе с таймером, умолкает с началом «обратного отсчёта звуком»; песня вопроса звучит заданный срок («Музыка играет»), после неё звучит зумер и включается музыка слайда" ><span>Музыка слайда — вместе с таймером</span>
+          <input type="checkbox" class="switch" id="setMusicByTimer" checked></label>
+        <label class="set-row" title="На слайдах с назначенной музыкой вопроса сначала звучит песня вопроса — целиком или заданный срок («Музыка играет»), — после неё звучит зумер «время вышло», а за ним включается музыка слайда. Песни загружаются отдельным списком в блоке «Музыка»"><span>Музыкальные вопросы</span>
+          <input type="checkbox" class="switch" id="setMusicQ"></label>
+        <label class="set-row"><span>Таймер виден на проекторе</span>
+          <input type="checkbox" class="switch" id="setShowTimer" checked></label>
+        <div class="set-row"><span>Позиция таймера</span>
+          <div class="pos-grid" id="posGrid" role="group" aria-label="Позиция таймера на проекторе">
+            <button type="button" class="pos-cell" data-pos="tl" title="Сверху слева" aria-label="Сверху слева"></button>
+            <button type="button" class="pos-cell" data-pos="tc" title="Сверху в центре" aria-label="Сверху в центре"></button>
+            <button type="button" class="pos-cell" data-pos="tr" title="Сверху справа" aria-label="Сверху справа"></button>
+            <button type="button" class="pos-cell" data-pos="ml" title="Слева по центру" aria-label="Слева по центру"></button>
+            <button type="button" class="pos-cell" data-pos="mc" title="По центру" aria-label="По центру"></button>
+            <button type="button" class="pos-cell" data-pos="mr" title="Справа по центру" aria-label="Справа по центру"></button>
+            <button type="button" class="pos-cell" data-pos="bl" title="Снизу слева" aria-label="Снизу слева"></button>
+            <button type="button" class="pos-cell" data-pos="bc" title="Снизу в центре" aria-label="Снизу в центре"></button>
+            <button type="button" class="pos-cell" data-pos="br" title="Снизу справа" aria-label="Снизу справа"></button>
+          </div></div>
+        <div class="set-row"><span>Сдвиг таймера X</span>
+          <span class="set-ctrl">
+            <input type="range" id="setOx" min="-20" max="20" step="1" value="0" aria-label="Сдвиг таймера по горизонтали, процентов ширины экрана">
+            <span class="size-val" id="oxVal">0%</span>
+          </span></div>
+        <div class="set-row"><span>Сдвиг таймера Y</span>
+          <span class="set-ctrl">
+            <input type="range" id="setOy" min="-20" max="20" step="1" value="0" aria-label="Сдвиг таймера по вертикали, процентов высоты экрана">
+            <span class="size-val" id="oyVal">0%</span>
+            <button class="linkbtn" id="btnPosReset" type="button">сброс</button>
+          </span></div>
+        <div class="set-row"><span>Плавное нарастание и затухание</span>
+          <span class="set-ctrl">
+            <input type="range" id="setFade" min="0" max="10" step="0.5" value="1.5" aria-label="Плавное нарастание и затухание музыки, секунд">
+            <span class="size-val" id="fadeVal">1.5 с</span>
+          </span></div>
+        <div class="set-row"><span>Размер таймера</span>
+          <span class="set-ctrl">
+            <input type="range" id="setSize" min="50" max="200" step="10" value="100" aria-label="Размер таймера на проекторе">
+            <span class="size-val" id="sizeVal">100%</span>
+          </span></div>
+        <label class="set-row"><span>Прогресс-бар на проекторе</span>
+          <input type="checkbox" class="switch" id="setShowProgress" checked></label>
+        <div class="set-row"><span>Обратный отсчёт звуком</span>
+          <span class="set-ctrl">
+            <select class="sel" id="setTickSec" aria-label="Звуковой отсчёт последних секунд">
+              <option value="0">выкл</option>
+              <option value="5">за 5 с</option>
+              <option value="10">за 10 с</option>
+              <option value="15">за 15 с</option>
+              <option value="30">за 30 с</option>
+            </select>
+          </span></div>
+        <div class="set-row"><span>Сигналы таймера звучат</span>
+          <span class="set-ctrl">
+            <select class="sel" id="setSndWhere" aria-label="Где звучат сигналы таймера">
+              <option value="both">пульт + проектор</option>
+              <option value="pult">только пульт</option>
+              <option value="display">только проектор</option>
+            </select>
+          </span></div>
+        <div class="set-row" title="Картинка или видео на весь экран проектора: пока фон показан, можно настраивать слайды на пульте — экран не меняется"><span>Фон проектора — картинка/видео</span>
+          <span class="set-ctrl">
+            <label class="btn btn-small" for="fileBgMedia" id="lblFileBgMedia" tabindex="0">+ файл</label>
+            <input type="file" id="fileBgMedia" accept="image/*,video/*" hidden>
+            <button class="linkbtn" id="btnBgMedia" type="button" hidden>показать на проекторе</button>
+            <button class="linkbtn" id="btnBgMediaClr" type="button" hidden>убрать</button>
+          </span></div>
+        <label class="set-row"><span>Зумер «время вышло»</span>
+          <span class="set-ctrl">
+            <input type="checkbox" class="switch" id="setBuzzer" checked>
+            <button class="linkbtn" id="btnTestBuzz" type="button">проверить</button>
+          </span></label>
+        <div class="set-row"><span>Звук зумера</span>
+          <span class="set-ctrl">
+            <select class="sel" id="setBuzzKind" aria-label="Звук зумера">
+              <option value="alarm">будильник</option>
+              <option value="buzz">зумер</option>
+              <option value="siren">сирена</option>
+              <option value="bell">колокольчик</option>
+              <option value="custom">свой mp3</option>
+            </select>
+          </span></div>
+        <div class="set-row"><span>Свой mp3 для зумера</span>
+          <span class="set-ctrl">
+            <label class="btn btn-small" for="fileBuzz" id="lblFileBuzz" tabindex="0" title="Загрузить любой mp3 — он прозвучит вместо синтезированного сигнала">+ mp3</label>
+            <input type="file" id="fileBuzz" accept="audio/*" hidden>
+            <button class="linkbtn" id="btnBuzzClr" type="button" hidden>убрать</button>
+          </span></div>
+        <div class="set-row"><span>Громкость зумера</span>
+          <span class="set-ctrl">
+            <input type="range" id="setBuzzVol" min="0" max="100" step="5" value="80" aria-label="Громкость зумера и звукового отсчёта">
+            <span class="size-val" id="buzzVolVal">80%</span>
+          </span></div>
+        <div class="set-row"><span>Раскладка блоков</span>
+          <span class="set-ctrl">
+            <button class="linkbtn" id="btnLayoutReset" type="button" title="Вернуть расположение и размеры блоков к стандартным: обычная сетка в три колонки, размеры — по содержимому">вернуть расположение и размеры</button>
+          </span></div>
+        <label class="set-row"><span>Время по умолчанию, с</span>
+          <input type="number" class="num" id="setDefault" min="0" max="5400" step="5" value="60" inputmode="numeric"></label>
+      </div>
+
+      <div class="card score-card" data-block="score">
+        <div class="card-head">
+          <h2>Команды и очки</h2>
+          <div class="head-actions">
+            <button class="btn btn-small" id="btnAddTeam" type="button">+ Команда</button>
+            <button class="btn btn-small" id="btnAddRound" type="button">+ Раунд</button>
+          </div>
+        </div>
+        <div class="score-ctl">
+          <button class="btn btn-primary" id="btnScoreShow" type="button">Показать на экране</button>
+          <select class="sel" id="setScoreBg" aria-label="Фон таблицы очков на проекторе">
+            <option value="slide">фон: текущий слайд</option>
+            <option value="black">фон: чёрный</option>
+            <option value="custom">фон: своя картинка</option>
+          </select>
+          <label class="btn btn-small" for="fileScoreBg" id="lblFileScoreBg" tabindex="0" hidden>+ картинка фона</label>
+          <input type="file" id="fileScoreBg" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <img id="scoreBgPreview" class="scorebg-prev" alt="Фон таблицы" hidden>
+        </div>
+        <div class="set-row score-auto-row" title="Номера слайдов через запятую: на них таблица команд включается сама при показе слайда (★ в списке слайдов) и выключается при уходе с него"><span>Таблица сама на слайдах</span>
+          <span class="set-ctrl">
+            <input type="text" class="score-auto-input" id="setScoreAuto" placeholder="№, напр. 5, 12" aria-label="Номера слайдов, на которых таблица очков включается автоматически">
+          </span></div>
+        <div class="set-row score-scale-row"><span>Размер таблицы на экране</span>
+          <span class="set-ctrl">
+            <input type="range" id="setScoreScale" min="50" max="150" step="5" value="100" aria-label="Множитель размера таблицы команд на экране">
+            <span class="size-val" id="scoreScaleVal">100%</span>
+          </span></div>
+        <div class="score-table-wrap" id="scoreWrap">
+          <table class="score-table" id="scoreTable" aria-label="Команды и очки по раундам"></table>
+          <div class="score-empty" id="scoreEmpty">Добавьте команды и раунды: очки за раунд вписываются в таблицу, итог считается сам. Кнопка «Показать на экране» выводит таблицу на проектор поверх выбранного фона.</div>
+        </div>
+        <div class="score-foot">
+          <button class="linkbtn" id="btnScoreClearPts" type="button">очистить очки</button>
+          <button class="linkbtn" id="btnScoreClearAll" type="button">убрать команды и раунды</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ---------- справка ---------- -->
+  <div class="modal" id="helpModal" hidden role="dialog" aria-modal="true" aria-label="Как вывести на проектор">
+    <div class="modal-box">
+      <h3>Как вывести слайды на проектор</h3>
+      <ol>
+        <li>Загрузите PDF, <b>PPTX</b> (с встроенными анимациями) или картинки.</li>
+        <li>Нажмите <b>«Открыть окно проектора»</b> — откроется второе окно браузера со слайдами.</li>
+        <li>Перетащите это окно на экран проектора (Windows: <b>Win + Shift + &#8594;</b>).</li>
+        <li>Разверните его на весь экран клавишей <b>F11</b> (или кликните внутри окна — оно развернётся само).</li>
+        <li>Управляйте квизом с этого пульта: слайды, таймер, музыка, затемнение. Кнопка <b>«Далее»</b> сначала проигрывает шаги анимации слайда (PPTX), а потом листает дальше. Когда время выходит, слайд переключается на следующий сам, музыка слайда играет, пока идёт отсчёт, и умолкает, когда начинается «обратный отсчёт звуком»; для музыкальных вопросов под таймером есть поле <b>«Музыка играет»</b> — срок звучания песни вопроса (например, 15 с песни при таймере слайда 60 с; пусто — песня играет целиком); после песни вопроса звучит <b>зумер</b> «время вышло» и включается музыка слайда, а без песни вопроса срок ограничивает саму музыку слайда. В блоке «Музыка» есть перемотка: полоса позиции трека и кнопки <b>−10/+10 с</b>. На слайде <b>без времени</b> кнопка «Старт» активна — она запускает музыку слайда. <b>Несколько слайдов сразу</b>: галочками у строк (или «выбрать все») отметьте нужные — поля «Секунд на слайде», «Музыка слайда», «Музыка вопроса» и «Музыка играет» применятся ко всем отмеченным сразу; Shift-клик по галочке — диапазон; там же можно удалить выбранные. <b>Высота списка слайдов</b> — ползунком над списком. Второе окно можно и закрыть — просто откройте ссылку ниже в новой вкладке и перетащите её на проектор.</li>
+        <li><b>Музыкальные вопросы</b>: песни вопросов загружаются отдельным списком («Музыка → Музыка вопросов»), плейлист и музыка вопросов не смешиваются. Клик по треку назначает его «музыкой вопроса» на текущий слайд (поле под таймером). Переключатель <b>«Музыкальные вопросы»</b> в настройках включает режим: на слайде сначала звучит песня вопроса — целиком или заданный срок «Музыка играет» (под названием трека виден обратный отсчёт), — после неё звучит <b>зумер «время вышло»</b> (тот же звук, громкость и «где звучат сигналы», что у таймера), а после зумера включается музыка слайда — плейлист или назначенный трек. <b>Фоновая музыка</b> (отдельный блок) играет всегда — поверх слайдов, отсчёта и зумера; пока играет музыка слайда или вопроса, фон плавно замолкает и возвращается, когда музыку выключают. У фона те же кнопки, что у основной музыки: старт/пауза, соседние треки и перемотка −10/+10 с. <b>Плавное нарастание и затухание</b> — ползунок в настройках: музыка включается и выключается без резкого скачка, а к самому концу трека плавно уходит в тишину — переход к следующему без обрыва.</li>
+        <li>Блок <b>«Команды и очки»</b>: впишите названия команд, очки за каждый раунд — итог считается сам. Кнопка <b>«Показать на экране»</b> выводит таблицу на проектор поверх выбранного заранее фона: текущий слайд (затемняется), чёрный или своя картинка («+ картинка фона»). На экране и в предпросмотре пульта команды <b>упорядочены по убыванию итога с нумерацией мест</b> — первые три места выделены золотом, серебром и бронзой; при равных итогах выше та команда, у которой больше очков в последнем раунде. Таблица в карточке — в порядке добавления. В поле <b>«Таблица сама на слайдах»</b> укажите номера слайдов через запятую — на них таблица включается сама при показе слайда и выключается при уходе с него (такие слайды помечены «★» в списке слайдов). При большом числе команд таблица сама ужимается под экран (шрифт и отступы); ползунок <b>«Размер таблицы»</b> — ручная подстройка. Таблицу видно и при смене слайдов — очки удобно заполнять между раундами.</li>
+        <li>Ещё в настройках: <b>свой mp3 для зумера</b> (загрузите любой файл — он прозвучит вместо встроенного сигнала и на пульте, и на проекторе), <b>сдвиг таймера X/Y</b> — точная подстройка положения таймера на слайде, <b>размер таймера</b> — это размер на экране проектора; цифры таймера на пульте — обычного размера, как у кнопок, и от ползунка не зависят.</li>
+      <li><b>Перемещение блоков</b>: кнопка в верхней панели включает режим расстановки — у каждого блока появляется полоска сверху; тяните за неё, и блок ставится в любое место окна (фон в это время расчерчен в клетку). В нижнем углу каждого блока — <b>уголок размера</b>: тяните его, чтобы менять размеры — ширина любая, высота не меньше содержимого блока. Положение и размеры запоминаются и переживают перезагрузку; кнопка «Закрепить раскладку» выключает режим и сохраняет результат. Кнопка <b>«Сбросить раскладку»</b> (в верхней панели, в режиме расстановки) и «Раскладка блоков → вернуть расположение и размеры» в настройках возвращают стандартную сетку и стандартные размеры. На узких окнах (до 1150 px) блоки располагаются обычной сеткой.</li>
+      <li><b>Предпросмотр слайдов</b>: клик по миниатюре в списке (или кнопка «Предпросмотр» в карточке «Слайды», клавиша <b>P</b>) открывает окно — листайте слайды стрелками, не переключая проектор; «Показать на проекторе» (Enter) выводит открытый слайд на экран. <b>Фон проектора</b> (Настройки): загрузите картинку или видео и нажмите «показать на проекторе» — экран показывает их, пока вы настраиваете слайды на пульте; «скрыть фон» возвращает текущий слайд. Затемнение (B) действует и поверх фона.</li>
+      </ol>
+      <div class="hint">Ссылка экрана проектора:</div>
+      <div class="url-row">
+        <input type="text" id="dispUrl" readonly aria-label="Ссылка экрана проектора">
+        <button class="btn" id="btnCopyUrl" type="button">Скопировать</button>
+      </div>
+      <div class="hint">Совет: если в панели предпросмотра второе окно не открывается — нажмите «Открыть в новой вкладке» над панелью предпросмотра и повторите там.</div>
+      <div style="display:flex; justify-content:flex-end; margin-top:16px">
+        <button class="btn" id="btnCloseHelp" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</div>
+
+<!-- ---------- предпросмотр слайдов ---------- -->
+<div class="modal" id="pvModal" hidden role="dialog" aria-modal="true" aria-label="Предпросмотр слайдов">
+  <div class="modal-box pv-box">
+    <h3>Предпросмотр слайдов <span class="pv-count" id="pvCount"></span></h3>
+    <div class="pv-stage">
+      <img id="pvImg" alt="Предпросмотр слайда" hidden>
+      <div class="dom-mount" id="pvDom" hidden></div>
+      <div class="pv-empty" id="pvEmpty" hidden>Слайдов нет</div>
+    </div>
+    <div class="pv-name" id="pvName"></div>
+    <div class="pv-row">
+      <button class="btn" id="pvPrev" type="button">&#9664; Назад</button>
+      <button class="btn" id="pvNext" type="button">Далее &#9654;</button>
+      <span class="pv-hint">стрелки — листать · Enter — на проектор · Esc — закрыть · проектор не переключается</span>
+    </div>
+    <div class="pv-row">
+      <button class="btn btn-primary" id="pvShow" type="button">Показать на проекторе</button>
+      <button class="btn" id="pvClose" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ ЭКРАН ПРОЕКТОРА ============================ -->
+<div class="display" aria-label="Экран проектора">
+  <img class="slide-img" id="slideimg" alt="Слайд презентации">
+  <div class="slide-mount" id="slidehost" hidden></div>
+  <div class="ph" id="placeholder" hidden>
+    Слайды не загружены
+    <span>откройте окно пульта и загрузите презентацию (PDF, PPTX или картинки)</span>
+  </div>
+  <div class="timer-pill pos-tr" id="timerpill"><span id="tdigits">00:00</span><div class="tp-track"><i id="tpfill"></i></div></div>
+  <div class="slidenum" id="slidenum"></div>
+  <div class="slide-progress" id="slideProgress"><i id="spDispFill"></i></div>
+  <div class="bgmedia" id="bgMedia" hidden>
+    <img id="bgMediaImg" alt="Фон проектора" hidden>
+    <video id="bgMediaVid" muted loop playsinline hidden></video>
+  </div>
+  <div class="scoreboard" id="scoreboard" data-bg="slide">
+    <div class="sb-bg" id="sbBg"></div>
+    <div class="sb-table" id="sbTable"></div>
+  </div>
+  <div class="disconn" id="disconn">Нет связи с пультом</div>
+  <div class="blackout" id="blackout" hidden><span>экран скрыт — нажмите B на пульте</span></div>
+</div>
+
+<!--PDF_WORKER-->
+<!--PDFJS_LIB-->
+<!--APP_JS-->
+</body>
+</html>
